@@ -1,10 +1,8 @@
 package pso.demo.algoritmo;
 
 /**
- * Implementação da Função Esfera (Sphere Function).
+ * Função Esfera (Sphere Function).
  * f(x) = sum(x_i^2)
- * É uma função clássica de teste para algoritmos de otimização contínua.
- * O mínimo global é 0, que ocorre na origem (0, 0, ..., 0).
  */
 public class FuncaoEspera implements FuncaoFitness {
 

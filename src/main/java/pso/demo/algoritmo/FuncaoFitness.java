@@ -1,12 +1,12 @@
 package pso.demo.algoritmo;
 
 public interface FuncaoFitness {
-    
+
     /**
-     * Avalia a aptidão (fitness) de uma dada posição.
+     * Função Fitness.
      * 
-     * @param posicao A posição atual da partícula no espaço de busca.
-     * @return O valor de aptidão (quanto menor, melhor, em problemas de minimização).
+     * @param posicao A posição atual da partícula no espaço .
+     * @return O valor de aptidão.
      */
     double avaliar(double[] posicao);
 }

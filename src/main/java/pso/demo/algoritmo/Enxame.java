@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Enxame {
-    public enum EstrategiaInercia { CONSTANTE, DECAIMENTO_LINEAR }
-    
+    public enum EstrategiaInercia {
+        CONSTANTE, DECAIMENTO_LINEAR
+    }
+
     private List<Particula> particulas;
     private double[] melhorGlobal;
     private double valorMelhorGlobal;
@@ -23,9 +25,9 @@ public class Enxame {
     private FuncaoFitness funcaoFitness;
 
     public Enxame(int numParticulas, int dimensoes, double[] limiteMinimo, double[] limiteMaximo,
-                 double wMax, double wMin, double c1, double c2, double fatorLimiteVelocidade,
-                 EstrategiaInercia estrategiaInercia,
-                 FuncaoFitness funcaoFitness) {
+            double wMax, double wMin, double c1, double c2, double fatorLimiteVelocidade,
+            EstrategiaInercia estrategiaInercia,
+            FuncaoFitness funcaoFitness) {
         this.numParticulas = numParticulas;
         this.dimensoes = dimensoes;
         this.limiteMinimo = limiteMinimo;
@@ -37,7 +39,7 @@ public class Enxame {
         this.fatorLimiteVelocidade = fatorLimiteVelocidade;
         this.estrategiaInercia = estrategiaInercia;
         this.funcaoFitness = funcaoFitness;
-        
+
         this.particulas = new ArrayList<>();
         this.melhorGlobal = new double[dimensoes];
         this.valorMelhorGlobal = Double.MAX_VALUE;
@@ -76,8 +78,8 @@ public class Enxame {
 
         for (int i = 0; i < particulas.size(); i++) {
             Particula p = particulas.get(i);
-            
-            // Modo Local: Usa o melhor da vizinhança em anel
+
+            // Modo Local
             Particula pAnterior = particulas.get((i - 1 + numParticulas) % numParticulas);
             Particula pProximo = particulas.get((i + 1) % numParticulas);
 
@@ -100,13 +102,15 @@ public class Enxame {
                 double r1 = Math.random();
                 double r2 = Math.random();
 
-                v[d] = w * v[d] + 
-                       c1 * r1 * (melhorPos[d] - pos[d]) + 
-                       c2 * r2 * (alvoSocial[d] - pos[d]);
+                v[d] = w * v[d] +
+                        c1 * r1 * (melhorPos[d] - pos[d]) +
+                        c2 * r2 * (alvoSocial[d] - pos[d]);
 
                 double maxVel = (limiteMaximo[d] - limiteMinimo[d]) * fatorLimiteVelocidade;
-                if (v[d] > maxVel) v[d] = maxVel;
-                if (v[d] < -maxVel) v[d] = -maxVel;
+                if (v[d] > maxVel)
+                    v[d] = maxVel;
+                if (v[d] < -maxVel)
+                    v[d] = -maxVel;
 
                 pos[d] += v[d];
 

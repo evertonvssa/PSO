@@ -14,17 +14,17 @@ public class Particula {
         this.posicao = new double[dimensoes];
         this.velocidade = new double[dimensoes];
         this.melhorPosicao = new double[dimensoes];
-        this.melhorValor = Double.MAX_VALUE; // Inicializa com o pior valor possível
+        this.melhorValor = Double.MAX_VALUE; // Inicia com o pior valor possível
 
         for (int i = 0; i < dimensoes; i++) {
             double range = limiteMaximo[i] - limiteMinimo[i];
-            
-            // Posição inicial: valores aleatórios dentro dos limites definidos
+
+            // Posição inicial: utilizavalores aleatórios dentro dos limites definidos
             this.posicao[i] = limiteMinimo[i] + Math.random() * range;
-            
-            // pBest inicial é a própria posição inicial
+
+            // pBest inicial é a posição inicial
             this.melhorPosicao[i] = this.posicao[i];
-            
+
             // Velocidade inicial: limite percentual do espaço
             double maxVel = range * fatorLimiteVelocidade;
             this.velocidade[i] = -maxVel + Math.random() * (2 * maxVel);
